@@ -8,11 +8,10 @@
 
 namespace fs = std::filesystem;
 
-// Используйте уникальную сигнатуру. MZ (4D 5A) — это не вирус, это любой EXE.
 const std::vector<unsigned char> virusSignature = { 0xDE, 0xAD, 0xBE, 0xEF };
 
 void DetectionBinaryVirus(const std::string& diskPath) {
-    // Используем directory_options, чтобы не вылетать на системных папках
+
     auto options = fs::directory_options::skip_permission_denied;
 
     for (auto it = fs::recursive_directory_iterator(diskPath, options); it != fs::recursive_directory_iterator(); ++it) {
@@ -21,8 +20,6 @@ void DetectionBinaryVirus(const std::string& diskPath) {
 
             std::ifstream file(it->path(), std::ios::binary);
             if (!file) continue;
-
-            // Читаем файл по частям (буфером), а не целиком
             const size_t bufferSize = 4096;
             std::vector<unsigned char> buffer(bufferSize);
             bool found = false;
@@ -52,7 +49,6 @@ void DetectionBinaryVirus(const std::string& diskPath) {
 }
 
 int main() {
-    // Укажите конкретную папку для теста, чтобы не ждать вечность
     std::string path;
     std::cout << "Please Enter path to scan:";
     std::cin >> path;

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="EasyVirusDetecter/EasyVirusDetecter.vcxproj" />
+  <Project Path="EasyVirusDetecter/EasyVirusDetecter.vcxproj" Id="5c24dc07-23da-472c-b5bc-fe485458ee4f" />
 </Solution>
