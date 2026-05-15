@@ -1,8 +1,8 @@
 .vs/
-*.sln
-*.vcxproj
-*.vcxproj.filters
-*.vcxproj.user
+*.user
 *.suo
-*.db
-*.opendb
+*.sdf
+ipch/
+*.exe
+*.out
+*.app
