@@ -6,3 +6,4 @@ ipch/
 *.exe
 *.out
 *.app
+/x64

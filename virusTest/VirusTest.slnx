@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="VirusTest/VirusTest.vcxproj" Id="43060819-17f1-4ea7-ae5d-d80e061b15ec" />
+</Solution>

@@ -9,30 +9,45 @@ struct Watcher {
     HKEY hKey;
     HANDLE hEvent;
 };
-
+bool silence = true;
 std::vector<Watcher> watchers;
 std::vector<HANDLE> events;
 
 void InitWarning(std::string string)
 {
-    std::cout << "\033[33m" + string + "\033[0m" << std::endl;
+    if (silence)
+    {
+        std::cout << "\033[33m" + string + "\033[0m" << std::endl;
+    }
 }
 void ErrorWarning(std::string string)
 {
-    std::cout << "\033[38;5;88m" + string + "\033[0m" << std::endl;
-    std::cerr << string << std::endl;
+    if (silence)
+    {
+        std::cout << "\033[38;5;88m" + string + "\033[0m" << std::endl;
+        std::cerr << string << std::endl;
+    }
 }
 void VirusWarning(std::string string)
 {
-    std::cout << "\033[31m" + string + "\033[0m" << std::endl;
+    if (silence)
+    {
+        std::cout << "\033[31m" + string + "\033[0m" << std::endl;
+    }
 }
 void NotificationWarning(std::string string)
 {
-    std::cout << "\033[38;5;208m" + string + "\033[0m" << std::endl;
+    if (silence)
+    {
+        std::cout << "\033[38;5;208m" + string + "\033[0m" << std::endl;
+    }
 }
 void SuccessfulWarning(std::string string)
 {
-    std::cout << "\033[32m" + string + "\033[0m" << std::endl;
+    if (silence)
+    {
+        std::cout << "\033[32m" + string + "\033[0m" << std::endl;
+    }
 }
 
 void InitChangeRegist() {
@@ -92,7 +107,7 @@ void CheckProcessesActivity() {
 
     if (Process32FirstW(hSnapshot, &pe32)) {
         do {
-            std::wcout << L"\033[37mName: \033[0m" << pe32.szExeFile;
+            std::wcout << L"\033[38;5;208mName: " << pe32.szExeFile << "\033[0m";
             HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pe32.th32ProcessID);
             if (hProcess) {
                 wchar_t fullPath[MAX_PATH];
@@ -119,7 +134,14 @@ void CheckProcessesActivity() {
     CloseHandle(hSnapshot);
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    if (argc > 1)
+    {
+        if (argv[1] == "s")
+        {
+            silence = false;
+        }
+    }
     InitWarning("Starting registry monitoring...");
 
     InitChangeRegist();
